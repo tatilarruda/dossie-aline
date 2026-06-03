@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossiê Aline Arcoverde · Consultoria Autêntica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3ED;
+    --warm-white: #FDFAF6;
+    --gold: #C4954A;
+    --gold-light: #E8C98A;
+    --brown: #5C3D2E;
+    --brown-mid: #8B5E3C;
+    --taupe: #BEA89A;
+    --soft-taupe: #E8DDD4;
+    --text: #2C1F14;
+    --text-mid: #6B4E35;
+    --text-light: #A08878;
+    --autumnal: #9B6B4B;
+    --moss: #7A8B5E;
+    --rust: #B5532A;
+    --navy: #2C3E50;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+
+  /* ── CAPA ── */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--brown) 0%, #3D2314 60%, #1C0D05 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px 32px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,149,74,0.18) 0%, transparent 70%);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: 80px; left: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,149,74,0.10) 0%, transparent 70%);
+  }
+  .cover-brand {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    opacity: 0.8;
+  }
+  .cover-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .cover-label {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+  }
+  .cover-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--cream);
+    letter-spacing: -0.5px;
+  }
+  .cover-name em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .cover-divider {
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+  .cover-subtitle {
+    font-size: 12px;
+    color: var(--taupe);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+  .cover-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--gold-light);
+    opacity: 0.85;
+    line-height: 1.5;
+  }
+  .cover-footer {
+    font-size: 10px;
+    color: var(--taupe);
+    letter-spacing: 1px;
+    opacity: 0.6;
+  }
+
+  /* ── NAV ── */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--soft-taupe);
+    padding: 0;
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex-shrink: 0;
+    padding: 14px 16px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    color: var(--text-light);
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    display: none;
+    padding: 32px 24px 60px;
+    animation: fadeIn 0.3s ease;
+  }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── TYPOGRAPHY ── */
+  .section-eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--brown);
+    margin-bottom: 8px;
+  }
+  .section-intro {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--soft-taupe);
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--brown);
+    margin-bottom: 10px;
+  }
+  .card-subtitle {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .card p {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight {
+    background: linear-gradient(135deg, var(--brown) 0%, var(--autumnal) 100%);
+    border-radius: 16px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+  }
+  .highlight .card-title { color: var(--cream); }
+  .highlight .card-subtitle { color: var(--gold-light); }
+  .highlight p { color: rgba(247,243,237,0.85); }
+
+  /* ── CHIP LIST ── */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .chip {
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 400;
+  }
+  .chip-yes {
+    background: rgba(196,149,74,0.12);
+    color: var(--gold);
+    border: 1px solid rgba(196,149,74,0.3);
+  }
+  .chip-no {
+    background: rgba(181,83,42,0.08);
+    color: var(--rust);
+    border: 1px solid rgba(181,83,42,0.2);
+    text-decoration: line-through;
+    opacity: 0.8;
+  }
+
+  /* ── CHECK ROWS ── */
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--soft-taupe);
+    font-size: 14px;
+    color: var(--text-mid);
+  }
+  .check-row:last-child { border-bottom: none; }
+  .check-icon { flex-shrink: 0; margin-top: 2px; font-size: 14px; }
+
+  /* ── COLOR SWATCHES ── */
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .swatch {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    position: relative;
+  }
+  .swatch-label {
+    text-align: center;
+    font-size: 9px;
+    color: var(--text-light);
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+  .swatch-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ── FORMULA CARD ── */
+  .formula {
+    border: 1px solid var(--soft-taupe);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .formula::before {
+    content: attr(data-num);
+    position: absolute;
+    top: -8px; right: 16px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 300;
+    color: var(--soft-taupe);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .formula-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--brown);
+    margin-bottom: 14px;
+  }
+  .formula-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: baseline;
+  }
+  .formula-key {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    min-width: 72px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .formula-val {
+    font-size: 13.5px;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+  .formula-result {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: rgba(196,149,74,0.08);
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--autumnal);
+    font-style: italic;
+  }
+
+  /* ── ACCORDION ── */
+  .accordion-item {
+    border-bottom: 1px solid var(--soft-taupe);
+  }
+  .accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    cursor: pointer;
+    user-select: none;
+  }
+  .accordion-header-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--brown);
+  }
+  .accordion-icon {
+    font-size: 18px;
+    color: var(--gold);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .accordion-item.open .accordion-icon { transform: rotate(45deg); }
+  .accordion-body {
+    display: none;
+    padding-bottom: 16px;
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+  .accordion-item.open .accordion-body { display: block; }
+
+  /* ── LABEL TAG ── */
+  .label-tag {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+  .label-tag-gold { background: rgba(196,149,74,0.12); color: var(--gold); }
+  .label-tag-brown { background: var(--soft-taupe); color: var(--brown-mid); }
+
+  /* ── QUOTE ── */
+  .quote-block {
+    border-left: 3px solid var(--gold);
+    padding: 14px 18px;
+    margin: 16px 0;
+    background: var(--cream);
+    border-radius: 0 12px 12px 0;
+  }
+  .quote-block p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--brown-mid);
+    line-height: 1.6;
+  }
+
+  /* ── DO/DONT ── */
+  .do-dont {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .do-box, .dont-box {
+    border-radius: 12px;
+    padding: 14px 14px;
+  }
+  .do-box { background: rgba(122,139,94,0.08); }
+  .dont-box { background: rgba(181,83,42,0.06); }
+  .do-box-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--moss);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .dont-box-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .do-box li, .dont-box li {
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin-bottom: 4px;
+    list-style: none;
+    color: var(--text-mid);
+  }
+  .do-box li::before { content: '✓ '; color: var(--moss); font-weight: 600; }
+  .dont-box li::before { content: '✗ '; color: var(--rust); font-weight: 600; }
+
+  /* ── PALETTE SECTION ── */
+  .palette-group {
+    margin-bottom: 24px;
+  }
+  .palette-group-title {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .color-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .color-blob {
+    flex: 1;
+    height: 44px;
+    border-radius: 8px;
+    position: relative;
+  }
+  .color-blob-name {
+    font-size: 9px;
+    color: var(--text-light);
+    text-align: center;
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+  .color-item { display: flex; flex-direction: column; flex: 1; }
+
+  /* ── INFO ROW ── */
+  .info-row {
+    display: flex;
+    gap: 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--soft-taupe);
+    align-items: flex-start;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-key {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    min-width: 90px;
+    flex-shrink: 0;
+    padding-top: 2px;
+    font-weight: 500;
+  }
+  .info-val {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  .section-spacer { height: 20px; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, var(--brown), var(--autumnal));
+    color: var(--cream);
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  /* Scrollbar */
+  * { scrollbar-width: thin; scrollbar-color: var(--soft-taupe) transparent; }
+
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<div class="cover" id="cover">
+  <div class="cover-brand">Consultoria Autêntica · por Tati Larruda</div>
+  <div class="cover-center">
+    <div class="cover-label">Dossiê Personalizado</div>
+    <div class="cover-name">Aline<br><em>Arcoverde</em></div>
+    <div class="cover-divider"></div>
+    <div class="cover-subtitle">Estilo · Biotipo · Coloração</div>
+    <div class="cover-tagline">"Você é uma mulher<br>Única."</div>
+  </div>
+  <div class="cover-footer">2025 · 2026 · Vila Mariana, SP</div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-bar">
+  <button class="nav-btn active" onclick="showSection('perfil')">Perfil</button>
+  <button class="nav-btn" onclick="showSection('estilos')">Estilos</button>
+  <button class="nav-btn" onclick="showSection('biotipo')">Corporal</button>
+  <button class="nav-btn" onclick="showSection('facial')">Facial</button>
+  <button class="nav-btn" onclick="showSection('coloracao')">Cores</button>
+  <button class="nav-btn" onclick="showSection('formulas')">Fórmulas</button>
+</nav>
+
+<!-- ═══ PERFIL ═══ -->
+<section class="section active" id="perfil">
+  <div class="section-eyebrow">Sobre você</div>
+  <div class="section-title">Quem é<br>a Aline</div>
+  <div class="section-intro">Essas informações foram coletadas no início da sua consultoria e formam a base de tudo o que foi desenvolvido para você.</div>
+
+  <div class="card">
+    <div class="card-subtitle">Dados pessoais</div>
+    <div class="info-row"><div class="info-key">Nome</div><div class="info-val">Aline de Lima Ludgero Arcoverde</div></div>
+    <div class="info-row"><div class="info-key">Idade</div><div class="info-val">39 anos</div></div>
+    <div class="info-row"><div class="info-key">Profissão</div><div class="info-val">Cirurgiã-Dentista</div></div>
+    <div class="info-row"><div class="info-key">Cidade</div><div class="info-val">Boituva, SP</div></div>
+    <div class="info-row"><div class="info-key">Família</div><div class="info-val">Casada, 1 filha</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-subtitle">Sua rotina</div>
+    <p>Acorda por volta das 7h. Transita entre trabalho remoto em casa, atendimento no consultório e o retorno ao lar para cuidar da casa, das refeições e da família.</p>
+    <p>Uma rotina intensa que exige roupas que <strong>acompanhem o ritmo</strong> sem abrir mão da elegância.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-subtitle">Sua personalidade</div>
+    <div class="chips">
+      <span class="chip chip-yes">Casual</span>
+      <span class="chip chip-yes">Amigável</span>
+      <span class="chip chip-yes">Otimista</span>
+      <span class="chip chip-yes">Organizada</span>
+      <span class="chip chip-yes">Responsável</span>
+      <span class="chip chip-yes">Confiável</span>
+      <span class="chip chip-yes">Discreta</span>
+      <span class="chip chip-yes">Elegante</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-subtitle">O que você ama no guarda-roupa</div>
+    <p><strong>Peças preferidas:</strong> Casacos e blazers</p>
+    <p><strong>Referência de estilo:</strong> Lelê Saddi</p>
+    <p><strong>Cor favorita:</strong> Azul marinho</p>
+    <p><strong>Cor que evita:</strong> Vermelho</p>
+  </div>
+
+  <div class="card">
+    <div class="card-subtitle">Suas limitações práticas</div>
+    <div class="check-row"><span class="check-icon">⚠️</span><span>Evita salto fino alto por dores de circulação nas pernas</span></div>
+    <div class="check-row"><span class="check-icon">🚫</span><span>Não usa peças com decote muito profundo ou fenda</span></div>
+    <div class="check-row"><span class="check-icon">💭</span><span>Maior dificuldade: sentir que as escolhas combinam com quem ela é hoje</span></div>
+  </div>
+
+  <div class="quote-block">
+    <p>"Respeitar meu estilo. Às vezes sinto que não combina mais comigo."</p>
+  </div>
+</section>
+
+<!-- ═══ ESTILOS ═══ -->
+<section class="section" id="estilos">
+  <div class="section-eyebrow">Análise de Estilos</div>
+  <div class="section-title">Seus<br>Estilos</div>
+  <div class="section-intro">Você tem uma combinação única de três estilos. Entender cada um deles é a chave para montar looks que pareçam <em>você</em> — não uma versão genérica de elegante.</div>
+
+  <div class="badge">🌟 Clássico · Natural · Sofisticado</div>
+
+  <div class="card">
+    <div class="card-subtitle">Suas necessidades por estilo</div>
+    <div class="check-row"><span class="check-icon">🤍</span><span><strong>Clássico:</strong> Sentir-se Adequada e Respeitada</span></div>
+    <div class="check-row"><span class="check-icon">🌿</span><span><strong>Natural:</strong> Praticidade e Conforto Físico</span></div>
+    <div class="check-row"><span class="check-icon">✨</span><span><strong>Sofisticado:</strong> Sentir-se Elegante e Imponente (Poderosa)</span></div>
+  </div>
+
+  <div class="highlight">
+    <div class="card-subtitle">1° Estilo · Dominante</div>
+    <div class="card-title">Clássico</div>
+    <p>Sua âncora visual. Transmite seriedade, respeito e credibilidade — tudo o que você valoriza no ambiente profissional.</p>
+    <p style="margin-top:10px; color: rgba(247,243,237,0.65); font-size:13px;">Palavra-chave: <em>Ser levada a sério.</em></p>
+  </div>
+
+  <div class="card">
+    <div class="card-subtitle">2° Estilo · Apoio</div>
+    <div class="card-title">Natural</div>
+    <p>Funciona como suporte para sua rotina corrida. Traz leveza, praticidade e acessibilidade sem perder estrutura. Impede que a imagem fique dura demais.</p>
+    <p style="margin-top:10px; font-size:13px; color: var(--text-light);"><em>Humaniza e equilibra.</em></p>
+  </div>
+
+  <div class="card">
+    <div class="card-subtitle">3° Estilo · Aspiracional</div>
+    <div class="card-title">Sofisticado</div>
+    <p>Ainda emergente para você, mas já presente no desejo por peças de qualidade, cortes precisos e acabamentos nobres. Surge nas ocasiões em que quer destacar mais autoridade estética.</p>
+    <p style="margin-top:10px; font-size:13px; color: var(--text-light);"><em>Pode crescer à medida que se permitir investir em peças mais curadas.</em></p>
+  </div>
+
+  <div class="section-spacer"></div>
+  <div class="section-eyebrow">Leitura estratégica</div>
+
+  <div class="card">
+    <div class="card-subtitle">O desafio central</div>
+    <p>Equilibrar a <strong>rigidez do Clássico</strong> com a <strong>leveza do Natural</strong>, e trazer o Sofisticado de forma gradual — para que pareça natural, não forçado.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-subtitle">Palavras-chave do seu guarda-roupa</div>
+    <div class="chips">
+      <span class="chip chip-yes">Alfaiataria suave</span>
+      <span class="chip chip-yes">Elegância discreta</span>
+      <span class="chip chip-yes">Praticidade polida</span>
+      <span class="chip chip-yes">Acessórios atemporais</span>
+    </div>
+  </div>
+
+  <div class="section-spacer"></div>
+  <div class="section-eyebrow">O que funciona para você</div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-header-text">Peças que facilitam sua vida</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-body">
+      <div class="check-row"><span class="check-icon">✅</span><span>Blazer estruturado ou de alfaiataria leve</span></div>
+      <div class="check-row"><span class="check-icon">✅</span><span>Blusa em decote V</span></div>
+      <div class="check-row"><span class="check-icon">✅</span><span>Camisa clássica usada aberta (terceira peça)</span></div>
+      <div class="check-row"><span class="check-icon">✅</span><span>Calça reta de alfaiataria</span></div>
+      <div class="check-row"><span class="check-icon">✅</span><span>Pantalona média</span></div>
+      <div class="check-row"><span class="check-icon">✅</span><span>Vestido envelope</span></div>
+      <div class="check-row"><span class="check-icon">✅</span><span>Colar médio ou longo</span></div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-header-text">Armadilhas a evitar</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-body">
+      <div class="check-row"><span class="check-icon">⛔</span><span>Excesso de Natural que "apaga" (jeans + camiseta simples sem complementos)</span></div>
+      <div class="check-row"><span class="check-icon">⛔</span><span>Clássico rígido demais, que transmite frieza</span></div>
+      <div class="check-row"><span class="check-icon">⛔</span><span>Sofisticado pesado que não dialoga com sua leveza (peças muito minimalistas)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BIOTIPO CORPORAL ═══ -->
+<section class="section" id="biotipo">
+  <div class="section-eyebrow">Biotipo Corporal</div>
+  <div class="section-title">Seu<br>Corpo</div>
+  <div class="section-intro">Seu biotipo não limita seu estilo. Ele <strong>organiza escolhas</strong> para que seu corpo fique ainda mais elegante, proporcional e seguro.</div>
+
+  <div class="highlight">
+    <div class="card-subtitle">Diagnóstico</div>
+    <div class="card-title">Retangular<br>com tendência ao<br>Triângulo Invertido Suave</div>
+    <p>Não é um triângulo invertido puro. O que vemos é um retângulo com leve predominância de tronco, cintura pouco marcada e — ponto forte real — glúteos bem desenhados que trazem feminilidade e equilíbrio natural.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-subtitle">Seus pontos fortes ⭐</div>
+    <div class="check-row"><span class="check-icon">⭐</span><span>Pernas e glúteos</span></div>
+    <div class="check-row"><span class="check-icon">⭐</span><span>Postura e alinhamento corporal</span></div>
+    <div class="check-row"><span class="check-icon">⭐</span><span>Corpo proporcional, com boa sustentação</span></div>
+    <div class="check-row"><span class="check-icon">⭐</span><span>Imagem naturalmente clássica e feminina</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-subtitle">Estratégia principal</div>
+    <p><strong>A)</strong> Equilibrar parte superior e inferior — distribuir visualmente o peso, trazendo presença para a parte de baixo.</p>
+    <p style="margin-top:8px"><strong>B)</strong> Criar definição elegante sem marcar — a definição vem de recortes, tecidos e linhas verticais.</p>
+    <p style="margin-top:8px"><strong>C)</strong> Valorizar o clássico com sofisticação — cortes limpos, tecidos nobres, poucos detalhes, ótimo acabamento.</p>
+  </div>
+
+  <div class="section-spacer"></div>
+
+  <!-- PEÇAS: acordeão por categoria -->
+  <div class="section-eyebrow">O que usar</div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-header-text">Decotes</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-body">
+      <div class="do-dont">
+        <div class="do-box"><div class="do-box-title">Use</div><ul><li>V médio</li><li>U médio ou aberto</li><li>Estruturado discreto</li><li>Colar médio ou longo criando linha vertical</li></ul></div>
+        <div class="dont-box"><div class="dont-box-title">Evite</div><ul><li>Gola careca fechada</li><li>Frente única próxima ao pescoço</li><li>Canoa muito aberta</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-header-text">Blusas</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-body">
+      <div class="do-dont">
+        <div class="do-box"><div class="do-box-title">Use</div><ul><li>Tecidos de bom caimento (crepe, viscose, malha fria)</li><li>Recortes verticais ou diagonais</li><li>Estrutura leve nos ombros</li></ul></div>
+        <div class="dont-box"><div class="dont-box-title">Evite</div><ul><li>Ombreiras</li><li>Mangas bufantes</li><li>Muito justas no abdômen</li><li>Cropped ou blusas curtas</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-header-text">Calças</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-body">
+      <div class="do-dont">
+        <div class="do-box"><div class="do-box-title">Use</div><ul><li>Reta</li><li>Alfaiataria clássica</li><li>Pantalona média</li><li>Cintura média ou levemente alta</li></ul></div>
+        <div class="dont-box"><div class="dont-box-title">Evite</div><ul><li>Skinny muito justa</li><li>Cintura baixa</li><li>Tecidos finos que marcam demais</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-header-text">Saias</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-body">
+      <div class="do-dont">
+        <div class="do-box"><div class="do-box-title">Use</div><ul><li>Evasê</li><li>A suave</li><li>Midi fluida</li><li>Tecidos com movimento</li></ul></div>
+        <div class="dont-box"><div class="dont-box-title">Evite</div><ul><li>Saia lápis rígida</li><li>Saias muito coladas</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-header-text">Vestidos</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-body">
+      <div class="do-dont">
+        <div class="do-box"><div class="do-box-title">Use</div><ul><li>Envelope clássico</li><li>Evasê estruturado</li><li>Transpassado discreto</li></ul></div>
+        <div class="dont-box"><div class="dont-box-title">Evite</div><ul><li>Retos sem estrutura</li><li>Malhas muito coladas</li><li>Marcações duras na cintura</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-header-text">Sapatos</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-body">
+      <div class="do-dont">
+        <div class="do-box"><div class="do-box-title">Use</div><ul><li>Peito do pé à mostra</li><li>Decote V ou U</li><li>Mesmo contraste da calça</li><li>Linhas limpas e clássicas</li><li>Sapato nude</li></ul></div>
+        <div class="dont-box"><div class="dont-box-title">Evite</div><ul><li>Tiras grossas no tornozelo</li><li>Sapatos muito pesados</li><li>Salto fino alto (circulação)</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-header-text">Cores e proporções</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-body">
+      <div class="do-dont">
+        <div class="do-box"><div class="do-box-title">Use</div><ul><li>Peças com contraste mais alto na parte superior do corpo</li><li>Looks monocromáticos ou tons próximos na parte de baixo</li><li>Parte inferior levemente mais clara</li><li>Terceira peça aberta cria linha vertical</li></ul></div>
+        <div class="dont-box"><div class="dont-box-title">Evite</div><ul><li>Blocos de cor cortando o corpo no meio</li><li>Destaque excessivo no tronco</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-header-text">Acessórios</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-body">
+      <div class="do-dont">
+        <div class="do-box"><div class="do-box-title">Use</div><ul><li>Colares médios ou longos</li><li>Brincos médios, alongados ou orgânicos</li><li>Bolsas médias e estruturadas</li></ul></div>
+        <div class="dont-box"><div class="dont-box-title">Evite</div><ul><li>Colares muito curtos e volumosos</li><li>Acessórios concentrados no centro do tronco</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <p>"Seu corpo transmite equilíbrio, feminilidade e força. Com escolhas inteligentes de corte e proporção, sua silhueta se organiza e reforça a imagem clássica e sofisticada que combina com você."</p>
+  </div>
+</section>
+
+<!-- ═══ BIOTIPO FACIAL ═══ -->
+<section class="section" id="facial">
+  <div class="section-eyebrow">Biotipo Facial</div>
+  <div class="section-title">Seu<br>Rosto</div>
+  <div class="section-intro">Seu biotipo facial é um mapa, não uma prisão. A ideia é usar essas informações a seu favor, com escolhas que valorizam o que você já tem de bonito.</div>
+
+  <div class="highlight">
+    <div class="card-subtitle">Diagnóstico</div>
+    <div class="card-title">Oval com<br>tendência ao Arredondado</div>
+    <p>Proporção equilibrada, contornos suaves, mandíbula arredondada, queixo harmônico. Expressão naturalmente doce ao sorrir.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-subtitle">Estrutura dos terços</div>
+    <div class="check-row"><span class="check-icon">↑</span><span><strong>Superior (testa):</strong> um pouco menor</span></div>
+    <div class="check-row"><span class="check-icon">→</span><span><strong>Médio (olhos, nariz, maçãs):</strong> mediano</span></div>
+    <div class="check-row"><span class="check-icon">↓</span><span><strong>Inferior (boca e queixo):</strong> mais alongado — traz força para a imagem</span></div>
+    <p style="margin-top: 12px; font-size: 13px; color: var(--text-light);">📌 Ao sorrir, o rosto ganha mais arredondamento visual. Por isso, vamos usar recursos que tragam leve verticalidade e definição.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-subtitle">Estratégia para o rosto</div>
+    <div class="check-row"><span class="check-icon">✅</span><span>Alongar levemente para afinar</span></div>
+    <div class="check-row"><span class="check-icon">✅</span><span>Trazer linhas mais retas e diagonais</span></div>
+    <div class="check-row"><span class="check-icon">✅</span><span>Evitar excesso de horizontalidade</span></div>
+    <div class="check-row"><span class="check-icon">✅</span><span>Reforçar presença com leve estrutura</span></div>
+    <p style="margin-top: 12px; font-size: 13px; color: var(--autumnal); font-style: italic;">Não queremos endurecer. Queremos organizar e sofisticar.</p>
+  </div>
+
+  <div class="section-spacer"></div>
+  <div class="section-eyebrow">Cabelo</div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-header-text">Cortes Curtos</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-body">
+      <div class="do-dont">
+        <div class="do-box"><div class="do-box-title">Use</div><ul><li>Chanel levemente alongado na frente</li><li>Pixie com franja lateral longa</li></ul></div>
+        <div class="dont-box"><div class="dont-box-title">Evite</div><ul><li>Chanel de base reta</li><li>Cortes muito arredondados</li><li>Franja reta muito pesada</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-header-text">Cortes Médios ⭐ Melhor zona</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-body">
+      <div class="chips" style="margin-bottom:12px">
+        <span class="chip chip-yes">Moderno</span>
+        <span class="chip chip-yes">Sofisticado</span>
+        <span class="chip chip-yes">Fácil para rotina</span>
+        <span class="chip chip-yes">Controla volume</span>
+      </div>
+      <div class="do-dont">
+        <div class="do-box"><div class="do-box-title">Use</div><ul><li>Long bob na altura do ombro</li><li>Base reta com leve alongamento frontal</li><li>Camadas suaves só nas pontas</li><li>Franja lateral longa</li></ul></div>
+        <div class="dont-box"><div class="dont-box-title">Evite</div><ul><li>Volume lateral exagerado</li><li>Camadas muito curtas no topo</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-header-text">Cortes Longos</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-body">
+      <div class="do-dont">
+        <div class="do-box"><div class="do-box-title">Use</div><ul><li>Base reta</li><li>Camadas discretas abaixo do queixo</li><li>Franja lateral longa</li></ul></div>
+        <div class="dont-box"><div class="dont-box-title">Evite</div><ul><li>Camadas muito curtas no topo</li><li>Volume lateral exagerado</li><li>Repicado intenso</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-header-text">Finalização</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-body">
+      <div class="do-dont">
+        <div class="do-box"><div class="do-box-title">Use</div><ul><li>Rabo de cavalo médio ou alto com topo levemente elevado</li><li>Coque médio polido</li><li>Ondas largas apenas nas pontas</li><li>Topo levemente estruturado</li></ul></div>
+        <div class="dont-box"><div class="dont-box-title">Evite</div><ul><li>Volume lateral exagerado</li><li>Cachos muito pequenos</li><li>Franja muito volumosa na lateral</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-spacer"></div>
+  <div class="section-eyebrow">Outros elementos</div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-header-text">Brincos</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-body">
+      <div class="do-dont">
+        <div class="do-box"><div class="do-box-title">Use</div><ul><li>Médios a longos</li><li>Formas alongadas, gota, oval vertical</li><li>Leve geometria</li><li>Dourado envelhecido ou ouro escovado</li></ul></div>
+        <div class="dont-box"><div class="dont-box-title">Evite</div><ul><li>Argolas muito grandes</li><li>Brincos muito redondos</li><li>Muito pequenos e delicados</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-header-text">Colares</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-body">
+      <div class="do-dont">
+        <div class="do-box"><div class="do-box-title">Use</div><ul><li>Comprimento médio ou longo</li><li>Pingente alongado</li><li>Formas orgânicas verticais</li></ul></div>
+        <div class="dont-box"><div class="dont-box-title">Evite</div><ul><li>Gargantilha muito colada</li><li>Colares muito curtos e volumosos</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-header-text">Decotes</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-body">
+      <div class="do-dont">
+        <div class="do-box"><div class="do-box-title">Use</div><ul><li>V médio</li><li>U mais profundo</li><li>Levemente estruturado</li></ul></div>
+        <div class="dont-box"><div class="dont-box-title">Evite</div><ul><li>Redondo fechado</li><li>Gola careca alta</li><li>Canoa próxima ao pescoço</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-header-text">Maquiagem</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-body">
+      <div class="do-dont">
+        <div class="do-box"><div class="do-box-title">Use</div><ul><li>Contorno suave nas laterais</li><li>Iluminação central (nariz + queixo)</li><li>Blush na diagonal levemente acima da maçã</li><li>Sombra levemente ascendente</li><li>Batom: terracota suave, rosa queimado</li></ul></div>
+        <div class="dont-box"><div class="dont-box-title">Evite</div><ul><li>Blush muito centralizado</li><li>Contorno exagerado</li><li>Maquiagem fria</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-header-text">Óculos</span>
+      <span class="accordion-icon">+</span>
+    </div>
+    <div class="accordion-body">
+      <div class="do-dont">
+        <div class="do-box"><div class="do-box-title">Use</div><ul><li>Gatinho suave</li><li>Retangular arredondado</li><li>Hexagonal suave · tamanho médio</li><li>Marrom · tartaruga · dourado quente · verde oliva</li></ul></div>
+        <div class="dont-box"><div class="dont-box-title">Evite</div><ul><li>Redondo puro</li><li>Muito pequeno ou muito fino</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <p>"Aline, seu rosto transmite acolhimento e feminilidade natural. Quando adicionamos leve estrutura e verticalidade, sua imagem ganha sofisticação sem perder doçura."</p>
+  </div>
+</section>
+
+<!-- ═══ COLORAÇÃO ═══ -->
+<section class="section" id="coloracao">
+  <div class="section-eyebrow">Coloração Pessoal</div>
+  <div class="section-title">Suas<br>Cores</div>
+  <div class="section-intro">Você é <strong>Outono Suave</strong> — uma estação de tons quentes e suaves que criam uma aparência naturalmente sofisticada e harmoniosa.</div>
+
+  <div class="highlight">
+    <div class="card-subtitle">Sua estação</div>
+    <div class="card-title">Outono Suave</div>
+    <p>Tons quentes, suaves e terrosos. Contraste médio. A paleta que faz sua pele brilhar sem esforço — e que, quando quebrada com tons errados, apaga tudo o que você tem de bonito.</p>
+  </div>
+
+  <div class="section-spacer"></div>
+  <div class="section-eyebrow">Paleta de roupas</div>
+
+  <div class="palette-group">
+    <div class="palette-group-title">Neutros base</div>
+    <div class="color-row">
+      <div class="color-item"><div class="color-blob" style="background:#7B5E4A;"></div><div class="color-blob-name">Caramelo escuro</div></div>
+      <div class="color-item"><div class="color-blob" style="background:#A0876E;"></div><div class="color-blob-name">Caramel</div></div>
+      <div class="color-item"><div class="color-blob" style="background:#C4A882;"></div><div class="color-blob-name">Bege quente</div></div>
+      <div class="color-item"><div class="color-blob" style="background:#E8D5BE;"></div><div class="color-blob-name">Creme</div></div>
+      <div class="color-item"><div class="color-blob" style="background:#5C4033;"></div><div class="color-blob-name">Chocolate</div></div>
+    </div>
+  </div>
+
+  <div class="palette-group">
+    <div class="palette-group-title">Tons terrosos — seu forte</div>
+    <div class="color-row">
+      <div class="color-item"><div class="color-blob" style="background:#B5532A;"></div><div class="color-blob-name">Ferrugem</div></div>
+      <div class="color-item"><div class="color-blob" style="background:#C17A3B;"></div><div class="color-blob-name">Âmbar</div></div>
+      <div class="color-item"><div class="color-blob" style="background:#D4956A;"></div><div class="color-blob-name">Terracota</div></div>
+      <div class="color-item"><div class="color-blob" style="background:#E8B87A;"></div><div class="color-blob-name">Mel</div></div>
+      <div class="color-item"><div class="color-blob" style="background:#9B7040;"></div><div class="color-blob-name">Cobre</div></div>
+    </div>
+  </div>
+
+  <div class="palette-group">
+    <div class="palette-group-title">Verdes e azuis quentes</div>
+    <div class="color-row">
+      <div class="color-item"><div class="color-blob" style="background:#6B7D4A;"></div><div class="color-blob-name">Musgo</div></div>
+      <div class="color-item"><div class="color-blob" style="background:#8A9E6B;"></div><div class="color-blob-name">Oliva</div></div>
+      <div class="color-item"><div class="color-blob" style="background:#3A5C5E;"></div><div class="color-blob-name">Verde petróleo</div></div>
+      <div class="color-item"><div class="color-blob" style="background:#2C4A60;"></div><div class="color-blob-name">Azul petróleo</div></div>
+      <div class="color-item"><div class="color-blob" style="background:#4A6B6E;"></div><div class="color-blob-name">Teal escuro</div></div>
+    </div>
+  </div>
+
+  <div class="palette-group">
+    <div class="palette-group-title">Bordô e vinho quentes</div>
+    <div class="color-row">
+      <div class="color-item"><div class="color-blob" style="background:#7A2C2C;"></div><div class="color-blob-name">Bordô</div></div>
+      <div class="color-item"><div class="color-blob" style="background:#8B3A3A;"></div><div class="color-blob-name">Vinho quente</div></div>
+      <div class="color-item"><div class="color-blob" style="background:#9C4444;"></div><div class="color-blob-name">Borgonha</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 8px; border: 2px solid rgba(181,83,42,0.2);">
+    <div class="card-subtitle">⛔ Cores que apagam você</div>
+    <div class="chips">
+      <span class="chip chip-no">Preto intenso</span>
+      <span class="chip chip-no">Branco puro</span>
+      <span class="chip chip-no">Cinzas frios</span>
+      <span class="chip chip-no">Azuis muito frios</span>
+      <span class="chip chip-no">Rosa neon</span>
+      <span class="chip chip-no">Roxo intenso</span>
+    </div>
+    <p style="margin-top: 12px; font-size: 13px; color: var(--text-light);">O preto e o branco puro criam um contraste alto demais para a sua estação. Substitua por carvão quente, off-white e creme.</p>
+  </div>
+
+  <div class="section-spacer"></div>
+  <div class="section-eyebrow">Cabelo e beleza</div>
+
+  <div class="card">
+    <div class="card-subtitle">Cor de cabelo ideal · Outono Suave</div>
+    <p>Objetivo: manter naturalidade sofisticada com tons quentes e harmônicos.</p>
+    <div class="chips" style="margin-top: 12px;">
+      <span class="chip chip-yes">Castanho quente suave</span>
+      <span class="chip chip-yes">Chocolate</span>
+      <span class="chip chip-yes">Mechas mel suave</span>
+      <span class="chip chip-yes">Caramelo discreto</span>
+      <span class="chip chip-yes">Luz dourada sutil</span>
+    </div>
+    <div class="chips" style="margin-top: 8px;">
+      <span class="chip chip-no">Loiro muito claro</span>
+      <span class="chip chip-no">Acinzentado frio</span>
+      <span class="chip chip-no">Contraste muito alto</span>
+      <span class="chip chip-no">Preto muito fechado</span>
+    </div>
+    <p style="margin-top: 12px; font-size: 13px; color: var(--text-light);">Para o salão: peça por "castanho chocolate quente" ou "morena iluminada quente discreta".</p>
+  </div>
+
+  <div class="card">
+    <div class="card-subtitle">Metais e joias</div>
+    <div class="check-row"><span class="check-icon">✅</span><span>Dourado envelhecido</span></div>
+    <div class="check-row"><span class="check-icon">✅</span><span>Ouro escovado</span></div>
+    <div class="check-row"><span class="check-icon">✅</span><span>Metal quente suave (cobre, bronze)</span></div>
+    <div class="check-row"><span class="check-icon">⛔</span><span>Prata fria e platina</span></div>
+  </div>
+</section>
+
+<!-- ═══ FÓRMULAS ═══ -->
+<section class="section" id="formulas">
+  <div class="section-eyebrow">Guia de Looks</div>
+  <div class="section-title">Suas<br>Fórmulas</div>
+  <div class="section-intro">Fórmulas de looks sem erro. Memorize essas combinações e use no dia a dia — elas foram criadas especificamente para o seu biotipo, estilo e coloração.</div>
+
+  <div class="section-eyebrow" style="margin-bottom:12px">Corpo · Combinações</div>
+
+  <div class="formula" data-num="1">
+    <div class="formula-title">Equilíbrio</div>
+    <div class="formula-row"><span class="formula-key">Peça de cima</span><span class="formula-val">Blusa em decote V</span></div>
+    <div class="formula-row"><span class="formula-key">Peça de baixo</span><span class="formula-val">Calça reta de alfaiataria</span></div>
+    <div class="formula-row"><span class="formula-key">Acessório</span><span class="formula-val">Colar médio</span></div>
+    <div class="formula-row"><span class="formula-key">Sapato</span><span class="formula-val">Neutro no tom da calça</span></div>
+    <div class="formula-result">Resultado: Silhueta equilibrada, elegante sem esforço.</div>
+  </div>
+
+  <div class="formula" data-num="2">
+    <div class="formula-title">Clássico Sofisticado</div>
+    <div class="formula-row"><span class="formula-key">3ª Peça</span><span class="formula-val">Camisa aberta sobre blusa fluida</span></div>
+    <div class="formula-row"><span class="formula-key">Peça de baixo</span><span class="formula-val">Calça de alfaiataria</span></div>
+    <div class="formula-row"><span class="formula-key">Bolsa</span><span class="formula-val">Estruturada média</span></div>
+    <div class="formula-result">Resultado: Autoridade e credibilidade, sem rigidez.</div>
+  </div>
+
+  <div class="formula" data-num="3">
+    <div class="formula-title">Elegância Prática</div>
+    <div class="formula-row"><span class="formula-key">Vestido</span><span class="formula-val">Evasê fluido</span></div>
+    <div class="formula-row"><span class="formula-key">Brinco</span><span class="formula-val">Médio alongado</span></div>
+    <div class="formula-row"><span class="formula-key">Sapato</span><span class="formula-val">Linhas limpas e clássicas</span></div>
+    <div class="formula-result">Resultado: Feminilidade com praticidade para o dia corrido.</div>
+  </div>
+
+  <div class="section-spacer"></div>
+  <div class="section-eyebrow" style="margin-bottom:12px">Facial · Fórmulas completas</div>
+
+  <div class="formula" data-num="1">
+    <div class="formula-title">Autoridade Natural<br><span style="font-size:13px; font-weight:300; color: var(--text-light);">Dia de trabalho</span></div>
+    <div class="formula-row"><span class="formula-key">Cabelo</span><span class="formula-val">Rabo médio ou alto + topo levemente elevado, zero volume lateral</span></div>
+    <div class="formula-row"><span class="formula-key">Rosto</span><span class="formula-val">Contorno suave nas laterais + blush na diagonal + sombra levemente ascendente</span></div>
+    <div class="formula-row"><span class="formula-key">Brinco</span><span class="formula-val">Gota vertical ou formato orgânico alongado</span></div>
+    <div class="formula-row"><span class="formula-key">Colar</span><span class="formula-val">Pingente vertical discreto, comprimento médio</span></div>
+    <div class="formula-row"><span class="formula-key">Decote</span><span class="formula-val">U + calça social confortável</span></div>
+    <div class="formula-row"><span class="formula-key">Cores</span><span class="formula-val">Chocolate · oliva · terracota suave · nude quente</span></div>
+    <div class="formula-result">Afina o rosto, alonga visualmente e transmite autoridade com leveza.</div>
+  </div>
+
+  <div class="formula" data-num="2">
+    <div class="formula-title">Elegância Suave<br><span style="font-size:13px; font-weight:300; color: var(--text-light);">Reunião ou foto profissional</span></div>
+    <div class="formula-row"><span class="formula-key">Cabelo</span><span class="formula-val">Solto com ondas largas nas pontas ou long bob polido</span></div>
+    <div class="formula-row"><span class="formula-key">Rosto</span><span class="formula-val">Iluminação central + blush acima da maçã + batom rosa queimado quente</span></div>
+    <div class="formula-row"><span class="formula-key">Brinco</span><span class="formula-val">Médio geométrico discreto</span></div>
+    <div class="formula-row"><span class="formula-key">Decote</span><span class="formula-val">U alongado ou V estruturado</span></div>
+    <div class="formula-row"><span class="formula-key">Óculos</span><span class="formula-val">Tartaruga</span></div>
+    <div class="formula-result">Sofisticação clássica com firmeza e presença.</div>
+  </div>
+
+  <div class="formula" data-num="3">
+    <div class="formula-title">Dia Corrido<br><span style="font-size:13px; font-weight:300; color: var(--text-light);">Imagem organizada em minutos</span></div>
+    <div class="formula-row"><span class="formula-key">Cabelo</span><span class="formula-val">Coque médio polido ou rabo alto estruturado</span></div>
+    <div class="formula-row"><span class="formula-key">Rosto</span><span class="formula-val">Máscara de cílios + blush diagonal + batom nude quente</span></div>
+    <div class="formula-row"><span class="formula-key">Brinco</span><span class="formula-val">Médio vertical, sem excesso</span></div>
+    <div class="formula-row"><span class="formula-key">Decote</span><span class="formula-val">V médio ou camisa levemente aberta</span></div>
+    <div class="formula-row"><span class="formula-key">3ª Peça</span><span class="formula-val">Blazer estruturado ou cardigan mais reto</span></div>
+    <div class="formula-result">Imagem alinhada, firme e elegante mesmo nos dias mais corridos.</div>
+  </div>
+
+  <div class="quote-block" style="margin-top: 24px;">
+    <p>"A elegância que você busca já está em você. Agora ela passa a ser intencional."</p>
+  </div>
+</section>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  btns.forEach(b => {
+    if (b.getAttribute('onclick').includes(id)) b.classList.add('active');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleAccordion(header) {
+  const item = header.parentElement;
+  item.classList.toggle('open');
+}
+
+// Smooth cover scroll to first section
+document.querySelector('.cover').addEventListener('click', () => {
+  document.querySelector('.nav-bar').scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
